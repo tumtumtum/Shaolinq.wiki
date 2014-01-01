@@ -1,1 +1,5 @@
-Welcome to the Shaolinq wiki!
+Shaolinq
+
+A thoughtfully designed, free and powerful LINQ provider for C# and .NET.
+
+[View source](https://github.com/tumtumtum/Shaolinq)
