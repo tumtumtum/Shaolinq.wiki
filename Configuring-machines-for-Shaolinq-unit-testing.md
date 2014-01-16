@@ -38,3 +38,7 @@ default-storage-engine = innodb
 innodb_strict_mode = on
 sql_mode=STRICT_TRANS_TABLES,STRICT_ALL_TABLES
 ```
+
+## Sqlite
+
+The Sqlite tests test Sqlite [URIs](http://www.sqlite.org/uri.html) which are only supported in Sqlite 3.7.7 and later. If your distro doesn't only supports an older version (CentOS for example), then download the autoconf source from [here](http://www.sqlite.org/download.html), compile it, and then make sure that `libsqlite3.so.0` first in the search path (over the OS provided lib) by placing your custom built `libsqlite.so.0` in the "current directory" you use to run NUnit from.
