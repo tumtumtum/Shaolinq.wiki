@@ -8,4 +8,4 @@ Username/Password: root/root
 
 ## Sql Server 2014
 Default Instance  
-Windows Authentication
+Windows Authentication. User must have sysadmin access.
