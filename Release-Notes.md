@@ -1,3 +1,7 @@
+
+@version 0.9.1.426
+- Fixed bugs with nullable enums with VS2015 compiler
+
 Previous Versions:
 
 - Fixed bug when using pure interface DataModels and DataAccessObjects
