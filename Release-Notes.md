@@ -1,3 +1,5 @@
+@version v 1.0.0.469-rc
+- Better in-scope object caching performance
 
 @version v 1.0.0.465-rc
 - Changed SQL Server string support to use NVARCHAR. Added 'max' CHAR and VARCHAR support
