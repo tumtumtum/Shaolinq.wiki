@@ -1,4 +1,17 @@
 
+@version v 1.0.0.465-rc
+- Changed SQL Server string support to use NVARCHAR. Added 'max' CHAR and VARCHAR support
+- Fix ExpressionInterpreter handling of ConvertExpression
+- Better join support
+- Fixed blob (byte[]) support
+- Removed dependency on log4net
+- Better join/groupjoin support
+- Removed need for Shaolinq.Postgres.Shared assembly
+- Various other fixes
+- Made ConnectionTimeout and CommandTimeout optional (uses defaults)
+- Added BackendTimeouts option for Postgres provider
+- Improved performance dramatically by replacing LambdaExpression.Compile with new interpreter and caching compiler
+
 @version 0.9.1.426
 - Fixed bugs with nullable enums with VS2015 compiler
 
