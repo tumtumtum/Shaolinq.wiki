@@ -44,7 +44,7 @@ public abstract class ExampleModel : DataAccessModel
 }
 ```
 
-# Provider configuration
+# Creating the Database
 
 Shaolinq supports Sqlite, MySql, Postgres and MySql out of the box and adding new providers requires very little code -- especially if the RDBMS supports mostly standardised SQL. Providers can be configured within your app.config/web.config or alternatively directly code. Each provider provides helper methods for quickly creating configurations.
 
