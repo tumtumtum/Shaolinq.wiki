@@ -10,12 +10,22 @@ To get as close to real SQL as possible with Linq queries Shoalinq does not hide
 
 # Defining your Data Access Model
 
-A DataAccessModel defines the set of DataAccessObjects (tables) that in your database. You can define your DataAccessModel by inheriting from the DataAccessModel class.
+A DataAccessModel defines the set of DataAccessObjects (database tables) that in your database. DataAccessObjects (tables) are defined by inheriting from the DataAccessObject class and DataAccessModels (databases) are defined by inheriting from the DataAccessModel class. For every DataAccessObject you define you should define a matching abstract readonly property on the DataAccessModel.
+
+Properties (database columns) are declared on DataAccessObjects by creating an abstract read/write property decorated with the PersistedMember attribute.
 
 ```cs
+[DataAccessObject]
+public abstract class Person : DataAccessObject
+{
+    [PersistedMember]
+    public abstract string Name { get; set; }
+}
+
 [DataAccessModel]
 public abstract class ExampleDataAccessModel : DataAccessModel
 {
     [DataAccessObjects]
     public abstract DataAccessObjects<Person> People { get; }
 }
+```
