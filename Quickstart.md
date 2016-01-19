@@ -48,7 +48,7 @@ public abstract class ExampleModel : DataAccessModel
 
 Shaolinq supports Sqlite, MySql, Postgres and MySql out of the box and adding new providers requires very little code -- especially if the RDBMS supports mostly standardised SQL. Providers can be configured within your app.config/web.config or alternatively directly code. Each provider provides helper methods for quickly creating configurations.
 
-Creating a simple in-memory Sqlite database for testing the model:
+Creating an in-memory Sqlite database from the example model is easy:
 
 ```cs
 using Shaolinq;
@@ -60,7 +60,7 @@ var model = DataAccessModel.BuildDataAccessModel<ExampleModel>(configuration);
 model.Create(DatabaseCreationOptions.DeleteExistingDatabase);
 ```
 
-Creating a MySql database is just as easy:
+Creating an MySql database from the example model is just as easy:
 
 ```cs
 using Shaolinq;
