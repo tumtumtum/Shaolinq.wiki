@@ -17,7 +17,9 @@ var book = model.Books.GetReference(bookId);
 
 If you're using a composite primary key you can pass in an anonymous type
 
-   var book = model.BookLocation.GetReference(new { BookId = bookId, LocationId = location Id });
+```cs
+var book = model.BookLocation.GetReference(new { BookId = bookId, LocationId = location Id });
+```
 
 ## Object Inflation
 
@@ -26,6 +28,10 @@ All properties except primary keys on deflated references a write-only until the
 ```csharp
 var book = model.Books.GetReference(bookId);
 var s = book.Title; // Implicit inflation on access to non-PrimaryKey
+```
+SQL:
+```sql
+SELECT T1.Id, T1.Title FROM Book as T1;
 ```
 
 You can also explicitly inflate an object by calling the `Inflate` extension method on `DataAccessObject`.
@@ -46,6 +52,10 @@ var book = model.Books.GetReference(bookId);
 var sameBook = model.Books.Single(c => c.Id == bookId);
 Assert.IsTrue(object.ReferenceEquals(book, sameBook)); 
 ````
+SQL:
+```sql
+SELECT T1.Id, T1.Title FROM Book as T1;
+```
 
 ## Updating an object in a single trip
 
@@ -58,4 +68,8 @@ using (var scope = new DataAccessScope)
     book.Title = "Hello";
     scope.Complete();
 }
+```
+SQL:
+```sql
+UPDATE Book SET T1.Title="Hello" WHERE Book.Id = bookId;
 ```
