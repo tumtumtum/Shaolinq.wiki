@@ -32,7 +32,11 @@ You can also explicitly inflate an object by calling the `Inflate` extension met
 
 ```csharp
 var book = model.Books.GetReference(bookId);
-var s = book.Inflate();
+var s = book.Inflate(); // SQL
+```
+SQL:
+```sql
+SELECT T1.Id, T1.Title FROM Book as T1;
 ```
 
 Because Shaolinq maintains object identity within a single transaction, querying for the same object will cause the original reference to be inflated.
