@@ -18,7 +18,13 @@ var book = model.Books.GetReference(bookId);
 If you're using a composite primary key you can pass in an anonymous type
 
 ```cs
-var book = model.BookLocation.GetReference(new { BookId = bookId, LocationId = location Id });
+var book = model.AdvancedBooks.GetReference(new { BookId = bookId, LocationId = location Id });
+```
+
+If you have DAOs with primary keys that are themselves DAOs then you can recursively use GetReference:
+
+```cs
+var book = model.SuperAdvancedBooks.GetReference(new { Title = title, Author = model.Authors.GetReference(new { Id = authorId, Name = authorName }));
 ```
 
 ## Object Inflation
@@ -55,6 +61,18 @@ Assert.IsTrue(object.ReferenceEquals(book, sameBook));
 SQL:
 ```sql
 SELECT T1.Id, T1.Title FROM Book as T1;
+```
+
+If you were to inflate an object that uses a complex primary key (primary keys made of one or more DAOs), you can see the SQL generated is well formed:
+
+```cs
+var book = model.SuperAdvancedBooks.GetReference(new { Title = title, Author = model.Authors.GetReference(new { Id = authorId, Name = authorName }));
+book.Inflate();
+```
+
+SQL:
+```sql
+SELECT Id, Title, AuthorId, AuthorName FROM SuperAdvancedBooks WHERE Title = title AND AuthorId = authorId AND AuthorName = authorName;
 ```
 
 ## Updating an object in a single trip
