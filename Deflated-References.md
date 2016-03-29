@@ -1,11 +1,11 @@
 # Deflated References
 
-Deflated References are a powerful and unique feature of Shaolinq. Their features include:
+Deflated References are a powerful and unique feature of Shaolinq. They allow you to:
 
-- Ability to update objects in a single trip to the database (no read-first required)
+- Update objects in a single trip to the database (no read-first required)
 - Access primary keys of related objects in an object-oriented fashion without requiring an extra query 
 - Set relationships without requiring any extra queries
-- Automatically "inflates" when a non-primary key property is referenced
+- Query for objects with complex primary keys (primary keys where the primary key is made up of other Data Access Objects) without having to first query the objects that make up the complex primary key
 
 ## Create a deflated reference
 
