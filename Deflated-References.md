@@ -35,7 +35,6 @@ All properties except primary keys on deflated references a write-only until the
 var book = model.Books.GetReference(bookId);
 var s = book.Title; // Implicit inflation on access to non-PrimaryKey
 ```
-SQL:
 ```sql
 SELECT T1.Id, T1.Title FROM Book as T1;
 ```
@@ -46,7 +45,6 @@ You can also explicitly inflate an object by calling the `Inflate` extension met
 var book = model.Books.GetReference(bookId);
 var s = book.Inflate(); // SQL
 ```
-SQL:
 ```sql
 SELECT T1.Id, T1.Title FROM Book as T1;
 ```
@@ -58,7 +56,6 @@ var book = model.Books.GetReference(bookId);
 var sameBook = model.Books.Single(c => c.Id == bookId);
 Assert.IsTrue(object.ReferenceEquals(book, sameBook)); 
 ````
-SQL:
 ```sql
 SELECT T1.Id, T1.Title FROM Book as T1;
 ```
@@ -69,8 +66,6 @@ If you were to inflate an object that uses a complex primary key (primary keys m
 var book = model.SuperAdvancedBooks.GetReference(new { Title = title, Author = model.Authors.GetReference(new { Id = authorId, Name = authorName }));
 book.Inflate();
 ```
-
-SQL:
 ```sql
 SELECT Id, Title, AuthorId, AuthorName FROM SuperAdvancedBooks WHERE Title = title AND AuthorId = authorId AND AuthorName = authorName;
 ```
@@ -87,7 +82,6 @@ using (var scope = new DataAccessScope)
     scope.Complete();
 }
 ```
-SQL:
 ```sql
 UPDATE Book SET T1.Title="Hello" WHERE Book.Id = bookId;
 ```
