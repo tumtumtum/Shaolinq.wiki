@@ -51,7 +51,7 @@ Because deflated references look exactly like normal objects and can be written 
 using (var scope = new DataAccessScope)
 {
     var book = model.Books.GetReference(bookId);
-
     book.Title = "Hello";
+    scope.Complete();
 }
 ```
