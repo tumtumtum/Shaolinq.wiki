@@ -1,4 +1,51 @@
-@version v 1.0.0.469-rc
+@version 1.0.1.842-rc
+- Fix DefaultIfEmpty() not returning singleton list for when DefaultIfEmpty is the final expression in a query (as opposed to a join or aggregate call being the last)
+- Bug fixes to nested orderby/groupby queries being incorrectly optimised in some cases
+- ComputedExpressions support referencing types without namespaces if they are specified as referenced types in config
+- Fix combined DISTINCT TOP/TAKE support for SQL Server
+- Support ***DeflatedPredicated*** references including single trip updates and referencing of such objects.
+- New Roslyn based generation of SqlExpressionComparer and SqlExpressionHasher.
+- Support ProjectionExpression caching
+- Fixed bug where ToListAsync() would erase any included collections on return
+- Support UNION and UNION ALL support (Queryable.Union and Queryable.Concat)
+- Removed requirement for DataAccessObjects and PersistedMembers to be abstract
+- ComputedMember language/parser improvements
+- Added support for Queryable.All queries
+- Added async versions of Queryable.Any and Queryable.All queries
+- Added predicate versions of Single, SingleOrDefault, First, FirstOrDefault
+- Support Delete and Delete(predicate) on all compatible Queryables (not just DataAccessObjects)
+- Support GetReference on objects where primary key values are provided using related computed member values
+- Added SumAsync, AverageAsync, MinAsync, MaxAsync methods
+- Better async support when using DataAccessScope
+- Better support for CompleteAsync
+- Functional async support for Postgres
+- Using AsyncRewriter to generate async methods
+- Fixed some nested projection with GroupBy bugs
+- Added DataAccessScope for async commit support
+- Support Include on collections without TransactionScope
+- Lots of Include collection fixes
+- Support joins with multiple join conditions using anonymous types either side of join 'equals' 
+- Fixed memory leaks related to lambda projector cache
+- Full support for using Include() on RelatedDataAccessObject properties (collections) including recursive Includes within the collection values.
+- Better/more-complete support for GroupJoins
+- Support for SelectMany returning RelatedDataAccessObjects (Queryable) collections
+- Much improved support/implementation for aggregates and DefaultIfEmpty 
+- Improved GroupBy and nested select/projection query support
+- Support implicit joins in many more places that take selectors/predicates such as Queryable.First, Queryable.Single, Queryable.Min, Queryable.Max, Queryable.Count etc.
+- Support join conditions that require implicit joins to resolve
+- Support DataAccessObjects with custom primary keys (inherited from Shaolinq.DataAccessObject instead of Shaolinq.DataAccessObject{T})
+- Support SelectForUpdate, WhereForUpdate on IQueryable
+- Fixed deadlocks in some async calls
+- Fixed inline call to a function returning IQueryable inside a query sometimes fails
+- TransactionContext optimisations
+- Fixed compiled projector lambda cache sometimes not caching due to a bug in SqlExpressionComparer
+- Various async fixes
+- Added NamingTransforms to DataAccessModelConfiguration
+- Fix objects with DAO primary keys using references and anonymous types
+- Better in-scope object caching performance 
+- DAO primary keys mostly working with tests
+
+@version 1.0.0.469-rc
 - Better in-scope object caching performance
 
 @version v 1.0.0.465-rc
