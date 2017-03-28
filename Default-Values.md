@@ -4,35 +4,39 @@
 
 Types all follow C# CLR conventions in that value types are converted to `NOT NULL` column types and reference types remain SQL nullable.
 
-    [DataAccessObject]
-    public class Car
-    {
-        [PersistedMember]
-        public virtual int EngineLitres { get; set; } // COLUMN NOT NULL
+```cs
+[DataAccessObject]
+public class Car
+{
+    [PersistedMember]
+    public virtual int EngineLitres { get; set; } // COLUMN NOT NULL
 
-        [PersistedMember]
-        public virtual DateTime RegistrationDate { get; set; } // COLUMN NOT NULL
+    [PersistedMember]
+    public virtual DateTime RegistrationDate { get; set; } // COLUMN NOT NULL
 
-        [PersistedMember]
-        public virtual string Name { get; set; } // COLUMN NULL
-    }
+    [PersistedMember]
+    public virtual string Name { get; set; } // COLUMN NULL
+}
+```
 
 # Declaring Default Values
 
 You can declare default values for properties using the `Platform.Validation.DefaultValueAttribute`. Properties with default values are converted to SQL columns with `DEFAULT VALUE` constraints. 
 
-    [DataAccessObject]
-    public class Car
-    {
-        [PersistedMember, DefaultValue(2)]
-        public virtual int EngineLitres { get; set; } // COLUMN NOT NULL
+```cs
+[DataAccessObject]
+public class Car
+{
+    [PersistedMember, DefaultValue(2)]
+    public virtual int EngineLitres { get; set; } // COLUMN NOT NULL
 
-        [PersistedMember, DefaultValue("2016-12-31 00:00")]
-        public virtual DateTime RegistrationDate { get; set; } // COLUMN NOT NULL
+    [PersistedMember, DefaultValue("2016-12-31 00:00")]
+    public virtual DateTime RegistrationDate { get; set; } // COLUMN NOT NULL
 
-        [PersistedMember]
-        public virtual string Name { get; set; } // COLUMN NULL
-    }
+    [PersistedMember]
+    public virtual string Name { get; set; } // COLUMN NULL
+}
+```
 
 # Partial INSERTS
 
@@ -42,9 +46,11 @@ Shaolinq prefers to send the minimum amount of data to and from the database. Th
  
 If you have a value type `(int, long, GUID, etc)` that you would like to be nullable, use nullable types e.g. `int?, long?, GUID?`.
 
-    [DataAccessObject]
-    public class Car
-    {
-        [PersistedMember]
-        public virtual int? EngineLitres { get; set; } // COLUMN NULL
-    }
+```cs
+[DataAccessObject]
+public class Car
+{
+    [PersistedMember]
+    public virtual int? EngineLitres { get; set; } // COLUMN NULL
+}
+```
