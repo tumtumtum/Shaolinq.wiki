@@ -60,7 +60,7 @@ INSERT INTO Car(Name) VALUES ("Harrison's 2017 5-series");
 
 # Nullable value type properties
  
-If you have a value type `(int, long, GUID, etc)` that you would like to be nullable, use nullable types e.g. `int?, long?, GUID?`.
+Inbuilt nullable types will automatically map to SQL nullable columns (no NOT NULL constraint).
 
 ```cs
 [DataAccessObject]
