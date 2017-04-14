@@ -9,6 +9,7 @@ var person = model.People.Include(c => c.BestFriend).First();
 
 // Will not cause an additional query
 Console.WriteLine(person.BestFriend.Name);
+```
 
 ```csharp
 var person = model.People.Include(c => c.BestFriend.BorrowedBook).ToList();
