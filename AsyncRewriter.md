@@ -12,4 +12,5 @@ AsyncRewriter will generate a source file named ```GeneratedAsync.cs```. All typ
 
 All methods are translated as follows:
 
-For each attributed sync method two methods are generated with the name and "Async" appended.
+ * For each attributed sync method two methods are generated with the name and "Async" appended. One is a method that takes a ```CancellationToken``` and one that does not. The ```CancellationToken``` parameter is inserted after the last non-default and non-params parameter
+ * For all method bodies of generated async methods, method calls are replaced with ```await``` asynchronous calls if one is available.
