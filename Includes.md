@@ -18,4 +18,17 @@ var person = model.People.Include(c => c.BestFriend.BorrowedBook).ToList();
 Console.WriteLine(person.BestFriend.BorrowedBook.PublisherName);
 
 ```
+
+# Including RelatedDataAccessObjects properties
+
+It's possible to include a ```RelatedDataAccessObjects<T>``` property also using the ```Include``` method. Because the property remains a ```RelatedDataAccessObjects<T>``` property that implements ```IQueryable<T>```, accessing the property after a query will still perform an additional query. To access the pre-loaded list of related objects use the ```Items()``` method on the ```RelatedDataAccessObjects<T>``` class.
+
+```csharp
+var book = model.Books.Include(c => c.Borrowers).First();
+
+// Will cause an additional query
+Console.WriteLine(book.Borrowers.First().Name);
+
+// Will not cause an additional query
+Console.WriteLine(book.Borrowers.Items().First().Name);
 ```
