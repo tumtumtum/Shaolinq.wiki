@@ -1,3 +1,38 @@
+@version 2.1.0.1111
+
+- Support conditional/partial indexes using IndexAttribute.Condition
+- Added IDataAccessModelHook.CreateGuid overload that takes PropertyDescriptor
+- New DataAccessModelConfiguration AlwaysSubmitDefaultValues setting
+- Add support for DataAccessModel hooks
+- Support Configuration option ValueTypesAutoImplicitDefault value type so they don't get given default values on instantiation of the parent DAO unless a value is specified using DefaultValueAttribute. Attempts to commit incomplete objects result in a MissingPropertyValueException.
+- Fixed bug where including properties using a lambda over a generic type class or function type fails
+- Support explicit naming of foreign keys via 
+NamingTransformsConfiguration
+- Support explicit naming of primary keys via NamingTransformsConfiguration
+- SqlServerProvider: Don't add NOT NULL conditions on index columns if index is not unique
+- Support disabling foreign key constraints on DAO properties and BackReferences via ForeignObjectConstraintAttribute.Disabled
+- Added UniqueNullIndexAnsiComplianceFixerClassicBehaviour
+- Improved performance DataAccessModel.BuildDataAccessModel(Type)
+- Added better support for explicitly setting identity columns.
+- Added AutoIncrementAttribute.ValidateExpression support allowing declarative skipping of autoincrement values.
+- Fix bug where TransactionContext for null transactions (before most outer DataAccessScope) could be replaced with TransactionContexts from inner scopes.
+- Various other transaction and async related fixes
+- Fix ambient TransactionContext sometimes not being disposed (like on initialisation of DataAccessModel)
+- Changed TransactionContext to have to be acquired in a using statement in order to be created. Transactioncontext.GetCurrent() will only return non-null if there is already a current transaction. Fixes leaky ambient DataAccessObjectDataContexts.
+- RewriteAsync now validates manually written async methods to make sure they're not calling sync methods when async equivalents are available.
+- RewriteAsync now supports searching all types for a matching extension method that can be used for async (rather than just the type that defined the non-async method).
+- Added more connection configuration properties to Postgres (KeepAlive, others)
+- AsyncRewriter improvements
+- Fixed InvalidCastException when saving a property using a  predicated deflated references where the referenced type is not the same as the property container type.
+- Fixed OrderBy sometimes ignored with some queries (e.g. GroupBy)
+- Added SumAsync(selector) method for decimal and decimal?
+- Fix potential exception when projecting structs
+- Fixed potential memory leak when querying with similarly structured queries with different constant values
+- Fixed ForUpdate not working when using Aggregates after ForUpdate is applied
+- Added SumAsync(Decimal) support
+- Fixed exception when using Enums with no declared values
+- Fixed Insert/Update of predicated deflated references
+
 @version 1.2.0.1053-rc1
 
 - [BREAKING_CHANGE] Changed handling of value type properties so that they don't get given default values on instantiation of the parent DAO unless a value is specified using DefaultValueAttribute. Attempts to commit incomplete objects result in a MissingPropertyValueException.
