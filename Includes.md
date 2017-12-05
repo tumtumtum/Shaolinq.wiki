@@ -39,5 +39,8 @@ Console.WriteLine(book.Borrowers.Items().First().Name);
 You can perform deep/nested includes of items within a collection by using the `IncludedItems()` extension method.
 
 ```csharp
-var book = model.Books.Include(c => c.Borrowers.IncludedItems().BestFriend).First();
+var book = model
+    .Books
+    .Include(c => c.Borrowers.IncludedItems().BestFriend)
+    .First();
 ```
