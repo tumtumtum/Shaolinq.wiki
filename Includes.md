@@ -31,4 +31,13 @@ Console.WriteLine(book.Borrowers.First().Name);
 
 // Will not cause an additional query
 Console.WriteLine(book.Borrowers.Items().First().Name);
+
+```
+
+# Deep Includes
+
+You can perform deep/nested includes of items within a collection by using the `IncludedItems()` extension method.
+
+```csharp
+var book = model.Books.Include(c => c.Borrowers.IncludedItems().BestFriend).First();
 ```
