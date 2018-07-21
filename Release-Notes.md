@@ -1,3 +1,39 @@
+@version 1.5.1.1300
+
+- Optimisations in Commit
+- Expose exception information (if any) in DataAccessModelHookSubmitContext
+- Fix bug where default value of non-server-side-generated primary keys is not set
+
+@version 1.5.0.1295
+
+- Fix NullReferenceExceptions sometimes get raised from `FormatCommand` when there is a server side exception
+
+@version 1.5.0.1285
+
+- Support async `IDataAccessModelHook`. Breaking change as you must implement both async and sync callbacks
+- Remove support for using `Include` directly on DataAccessObject (use standard `Include` on `IQueryable`)
+
+@version 1.3.1.1240
+
+- Fixed bug 'Invalid attempt to Read when reader is closed' bug when using MySQL 6.10 connector
+- Added support for SQL Server on Linux
+
+@version 1.3.1.1208
+
+- Fixed IDataAccessModelHook.Read(DataAccessObject) not working
+
+@version 1.3.1.1207
+
+- Detailed exception message when ValueRequired and DefaultValue attributes are used on the same property.
+
+@version 1.3.1.1206
+
+- Fix ValueRequiredAttribute on non-nullable properties should prevent default value constraints from being outputted on the corresponding column.
+
+@version 1.3.1.1205
+
+- Updated package dependencies
+
 @version 1.3.1.1204
 
 - DataAccessModelConfiguration.ValueTypesAutoImplicitDefault no longer has an effect on nullable value types attributed with ValueRequired. Nullable value types now treated like reference types when applying SQL semantics.
