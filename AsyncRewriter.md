@@ -55,7 +55,7 @@ public virtual IDbConnection OpenServerConnection()
 }
 ```
 
-Generated:
+Generated code:
 
 ```cs
 public virtual Task<IDbConnection> OpenServerConnectionAsync()
