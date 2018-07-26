@@ -13,7 +13,7 @@ Shaolinq.AsynRewriter automatically converts your sync methods into async method
  
 ## Installation
 
-Shaolinq.AsyncRewriter is available as a NuGet package (Shaolinq.AsyncRewriter). Create a new class library project and then add the Shaolinq.AsyncRewriter NuGet Package. The package will automatically add some pre-build steps to your ```csproj``` to generate the async code before the full compile. Additionally the package will add a class named RewriteAsyncAttribute to your project. Simply decorate any method in your project with the ```[RewriteAsync]``` attribute to have an equivalent async method generated. You will need to make sure any types containing ```[RewriteAsync]``` are declared as ```partial``` because AsyncRewriter will add async methods to the type by outputting matching ```partial``` classes.
+Shaolinq.AsyncRewriter is available as a NuGet package (Shaolinq.AsyncRewriter). Create a new class library project and then add the Shaolinq.AsyncRewriter NuGet Package. The package will automatically add some pre-build steps to your ```csproj``` to generate the async code before the full compile. Additionally the package will add a class named RewriteAsyncAttribute to your project. Simply decorate any method in your project with the ```[RewriteAsync]``` attribute to have an equivalent async method generated. You will need to make sure any types containing ```[RewriteAsync]``` are declared as ```partial``` because AsyncRewriter will add async methods to the type by outputting a matching ```partial``` classes.
 
 ## How it works
 
