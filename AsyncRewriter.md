@@ -92,7 +92,7 @@ Generated code:
 ```cs
 public partial interface Foo
 {
-    Task<string> BarAsync(int param, params string[] args);
-    Task<string> BarAsync(int param, CancellationToken cancellationToken, params string[] args);
+    Task<string> BarAsync(int arg1, params string[] args);
+    Task<string> BarAsync(int arg1, CancellationToken cancellationToken, params string[] args);
 }
 ```
