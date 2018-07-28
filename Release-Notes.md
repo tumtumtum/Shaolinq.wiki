@@ -1,3 +1,13 @@
+# 1.8
+
+28 July 2018
+
+- Major bug fix release
+- Better support for conditions and and selects involving aggregate calls on recursively related objects projected off recursively related object collections
+- Fixed less same object sometimes returned multiple times if using Include() with related object collections
+- Fixed less objects than requested when Skip/Take is used in combination with Include() with related object collections
+- General improvements to Include() support
+
 # 1.7.2
 
 - Support adding SizeConstraints directly on enums as defaults for properties of that enum type
