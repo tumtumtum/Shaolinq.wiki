@@ -1,3 +1,20 @@
+# 1.7.2
+
+- Support adding SizeConstraints directly on enums as defaults for properties of that enum type
+
+# 1.7.1
+
+- Support multiple sed-style transforms within NamingTransformsConfiguration configs by using semicolons to separate s-commands.
+
+# 1.7.0
+
+- Support for non-abstract DataAccessModel definitions and support for getters on RelatedDataAccessObjects properties
+- NamingTransformsConfiguration for Index, ForeignKey, PrimaryKey and DefaultValue constraint names now only apply if a non-empty name is not defined by the user otherwise the user-provided name is left-as-is
+- DefaultDefaultValueConstraintName now uses def_ prefix rather than _def suffix
+- Added support for easier direct SQL execution via Shaolinq.DirectAccess.Sql.DataAccessModelExtensions
+- Added support for declaring indexes at the class level rather than property level to make it less verbose to declare composite indexes
+- Switch to semantic versioning
+
 # 1.5.1.1300
 
 - Optimisations in Commit
