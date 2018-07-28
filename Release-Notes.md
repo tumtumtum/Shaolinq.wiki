@@ -4,9 +4,10 @@
 
 - Major bug fix release
 - Better support for conditions and and selects involving aggregate calls on recursively related objects projected off recursively related object collections
-- Fixed less same object sometimes returned multiple times if using Include() with related object collections
-- Fixed less objects than requested when Skip/Take is used in combination with Include() with related object collections
+- Fixed some object sometimes returned multiple times if using Include() with related object collections
+- Fixed sometimes less objects than expected are returned when Skip/Take is used in combination with Include() with related object collections
 - General improvements to Include() support
+- Added overloads to RelatedDataAccessObjects.Items() method - support loading from a new query if eager loaded items aren't available
 
 # 1.7.2
 
