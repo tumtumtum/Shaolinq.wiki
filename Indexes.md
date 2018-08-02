@@ -1,0 +1,59 @@
+# Introduction
+
+Indexes are defined using the ```IndexAttribute```. The attribute can be put on either a property or a class.
+
+# Naming
+
+By default index names are ```Property_idx``` or ```Property1_Property2_idx``` for composite indexes. You can override the naming convention by using ```NamingTransformsConfiguration.```. Alternatively, you can explicitly define the name of an index for each index by using the ```IndexAttribute.IndexName``` property.
+
+# Conditions
+
+Conditions for indexes can be defined by using the ```IndexAttribute.Condition``` property. The string should be a C# style expression.
+
+```[Index(Condition = "Name != null && Age > 10")]```
+
+# Code Examples
+
+Each ```IndexAttribute``` defines a new index for the property.
+
+```csharp
+public class Cat : DataAccessObject<Guid>
+{
+    [Index]
+    [PersistedMember]
+    public virtual string Name { get; set; }
+
+    [Index]
+    [PersistedMember]
+    public virtual int Age { get; set; }
+}
+```
+
+Composite indexes can be created by using multiple Index attributes with the same ```IndexName```. The ordering of columns in the index can be defined by using the ```CompositeIndex``` property. The ```CompositeIndex``` property is any integer and defines ordering relative to other composite indexes for the same index.
+
+```csharp
+public class Cat : DataAccessObject<Guid>
+{
+    [PersistedMember]
+    [Index(IndexName = "Name_Age_index", CompositeIndex = 1)]
+    public virtual string Name { get; set; }
+
+    [PersistedMember]
+    [Index(IndexName = "Name_Age_index", CompositeIndex = 2)]
+    public virtual int Age { get; set; }
+}
+```
+
+It is easier to define composite indexes by declaring a single ```IndexAttribute``` on the class. The ordering of the columns in the index is implied by the ordering of the property names provided to the attribute constructor.
+
+```csharp
+[Index("Name", "Age")]
+public class Cat : DataAccessObject<Guid>
+{
+    [PersistedMember]
+    public virtual string Name { get; set; }
+
+    [PersistedMember]
+    public virtual int Age { get; set; }
+}
+```
