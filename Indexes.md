@@ -1,6 +1,6 @@
 # Introduction
 
-Indexes are defined using the ```IndexAttribute```. The attribute can be put on either a property or a class.
+Indexes are defined using the ```IndexAttribute```. The attribute can be put on either a property or a class. Indexes placed on classes must be provided with a single property name (for a single property index) or list of property names (for composite indexes). Indexes placed on properties implicitly are indexes for that property. Indexes placed on multiple properties with the same (```IndexAttribute.IndexName```) form part of a composite index.
 
 # Naming
 
