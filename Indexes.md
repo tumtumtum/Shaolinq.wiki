@@ -26,6 +26,11 @@ Indexes can have columns that are stored with the index but don't form part of t
 ```[Index(IncludeOnly = true)]```
 ```[Index("Name", "Age", "Nickname:IncludeOnly")]```
 
+# Sort Order
+
+Indexes can have columns that are sorted ascending or descending. You can do this with the ```IndexAttribute.SortOrder``` property. If you are declaring an index at the class level then the property name should be suffixed with ```:Ascending``` or ```:Descending```.
+
+```[Index("Name", "Age:Descending", "Nickname")]```
 
 # Code Examples
 
