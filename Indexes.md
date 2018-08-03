@@ -8,10 +8,16 @@ By default index names are `Property_idx` or `Property1_Property2_idx` for compo
 
 # Conditions
 
-Conditions for indexes can be defined by using the `IndexAttribute.Condition` property. The string should be a C# style expression.
+Conditions for indexes can be defined by using the `IndexAttribute.Condition` property. The string should be a C# style expression. If the attribute is applied to a property then you can use the `value` keyword to reference the value of the current property. If the attribute is applied to a class then you must reference the property value with the property name.
 
 ```csharp
 [Index(Condition = "Name != null && Age > 10")]
+public class [DataAccessObject] Cat { ... }
+
+// or
+
+[Index(Condition = "value != null && Age > 10")]
+public virtual string Name { get; set; }
 ```
 
 # Lowercase
@@ -20,6 +26,10 @@ Indexes can be lowercase by setting the `IndexAttribute.Lowercase` property. If 
 
 ```csharp
 [Index(Lowercase = true)]
+public class [DataAccessObject] Cat { ... }
+
+// or
+
 [Index("Name:Lowercase", "Age")]
 ```
 
@@ -29,7 +39,12 @@ Indexes can have columns that are stored with the index but don't form part of t
 
 ```csharp
 [Index(IncludeOnly = true)]
+public class [DataAccessObject] Cat { ... }
+
+// or
+
 [Index("Name", "Age", "Nickname:IncludeOnly")]
+public virtual string Name { get; set; }
 ```
 
 # Sort Order
@@ -38,7 +53,12 @@ Indexes can have columns that are sorted ascending or descending. You can do thi
 
 ```csharp
 [Index("Age", SortOrder = SortOrder.Descending)]
+public class [DataAccessObject] Cat { ... }
+
+// or
+
 [Index("Name", "Age:Descending", "Nickname")]
+public virtual string Name { get; set; }
 ```
 
 # Code Examples
