@@ -92,5 +92,8 @@ public class Cat : DataAccessObject<Guid>
 
     [PersistedMember]
     public virtual int Age { get; set; }
+
+    [PersistedMember]
+    public virtual string Nickname { get; set; }
 }
 ```
