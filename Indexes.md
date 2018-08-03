@@ -8,7 +8,7 @@ By default index names are `Property_idx` or `Property1_Property2_idx` for compo
 
 The defaults for `NamingTransformsConfiiguration` are. Note that the sed transforms in the configuration only apply if the user defined index name is an empty string (unconfigured). If the `IndexAttribute.IndexName` is explicitly set then that value is passed into the sed expression and the defaults will not override that value.
 
-```
+```csharp
 DefaultForeignKeyConstraintName = "s/^\\s*$/fk_$(PERSISTED_TYPENAME:L)_$(PERSISTED_PROPERTYSUFFIXNAMES:L)/";
 DefaultIndexConstraintName = "s/^\\s*$/idx_$(PERSISTED_TYPENAME:L)_$(PERSISTED_PROPERTYSUFFIXNAMES:L)/";
 DefaultPrimaryKeyConstraintName = "s/^\\s*$/pk_$(PERSISTED_TYPENAME:L)_$(PERSISTED_PROPERTYSUFFIXNAMES:L)/";
