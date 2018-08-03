@@ -16,21 +16,28 @@ Conditions for indexes can be defined by using the ```IndexAttribute.Condition``
 
 Indexes can be lowercase by setting the ```IndexAttribute.Lowercase``` property. If you are declaring an index at the class level then the property name should be suffixed with ```:Lowercase```.
 
-```[Index(Lowercase = true)]```
-```[Index("Name:Lowercase", "Age")]```
+```
+[Index(Lowercase = true)]
+[Index("Name:Lowercase", "Age")]
+```
 
 # Include Only
 
 Indexes can have columns that are stored with the index but don't form part of the index. You can do this with the ```IndexAttribute.IncludeOnly``` property. If you are declaring an index at the class level then the property name should be suffixed with ```:IncludeOnly```.
 
-```[Index(IncludeOnly = true)]```
-```[Index("Name", "Age", "Nickname:IncludeOnly")]```
+```
+[Index(IncludeOnly = true)]
+[Index("Name", "Age", "Nickname:IncludeOnly")]
+```
 
 # Sort Order
 
 Indexes can have columns that are sorted ascending or descending. You can do this with the ```IndexAttribute.SortOrder``` property. If you are declaring an index at the class level then the property name should be suffixed with ```:Ascending``` or ```:Descending```.
 
-```[Index("Name", "Age:Descending", "Nickname")]```
+```
+[Index("Age", SortOrder = SortOrder.Descending)]
+[Index("Name", "Age:Descending", "Nickname")]
+```
 
 # Code Examples
 
