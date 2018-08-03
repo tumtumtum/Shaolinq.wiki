@@ -1,14 +1,14 @@
 # Introduction
 
-Indexes are defined using the ```IndexAttribute```. The attribute can be put on either a property or a class. Indexes placed on classes must be provided with a single property name (for a single property index) or list of property names (for composite indexes). Indexes placed on properties implicitly are indexes for that property. Indexes placed on multiple properties with the same (```IndexAttribute.IndexName```) form part of a composite index.
+Indexes are defined using the `IndexAttribute`. The attribute can be put on either a property or a class. Indexes placed on classes must be provided with a single property name (for a single property index) or list of property names (for composite indexes). Indexes placed on properties implicitly are indexes for that property. Indexes placed on multiple properties with the same (`IndexAttribute.IndexName`) form part of a composite index.
 
 # Naming
 
-By default index names are ```Property_idx``` or ```Property1_Property2_idx``` for composite indexes. You can override the naming convention by using ```NamingTransformsConfiguration.```. Alternatively, you can explicitly define the name of an index for each index by using the ```IndexAttribute.IndexName``` property.
+By default index names are `Property_idx` or `Property1_Property2_idx` for composite indexes. You can override the naming convention by using `NamingTransformsConfiguration.`. Alternatively, you can explicitly define the name of an index for each index by using the `IndexAttribute.IndexName` property.
 
 # Conditions
 
-Conditions for indexes can be defined by using the ```IndexAttribute.Condition``` property. The string should be a C# style expression.
+Conditions for indexes can be defined by using the `IndexAttribute.Condition` property. The string should be a C# style expression.
 
 ```csharp
 [Index(Condition = "Name != null && Age > 10")]
@@ -16,7 +16,7 @@ Conditions for indexes can be defined by using the ```IndexAttribute.Condition``
 
 # Lowercase
 
-Indexes can be lowercase by setting the ```IndexAttribute.Lowercase``` property. If you are declaring an index at the class level then the property name should be suffixed with ```:Lowercase```.
+Indexes can be lowercase by setting the `IndexAttribute.Lowercase` property. If you are declaring an index at the class level then the property name should be suffixed with `:Lowercase`.
 
 ```csharp
 [Index(Lowercase = true)]
@@ -25,7 +25,7 @@ Indexes can be lowercase by setting the ```IndexAttribute.Lowercase``` property.
 
 # Include Only
 
-Indexes can have columns that are stored with the index but don't form part of the index. You can do this with the ```IndexAttribute.IncludeOnly``` property. If you are declaring an index at the class level then the property name should be suffixed with ```:IncludeOnly```.
+Indexes can have columns that are stored with the index but don't form part of the index. You can do this with the `IndexAttribute.IncludeOnly` property. If you are declaring an index at the class level then the property name should be suffixed with `:IncludeOnly`.
 
 ```csharp
 [Index(IncludeOnly = true)]
@@ -34,7 +34,7 @@ Indexes can have columns that are stored with the index but don't form part of t
 
 # Sort Order
 
-Indexes can have columns that are sorted ascending or descending. You can do this with the ```IndexAttribute.SortOrder``` property. If you are declaring an index at the class level then the property name should be suffixed with ```:Ascending``` or ```:Descending```.
+Indexes can have columns that are sorted ascending or descending. You can do this with the `IndexAttribute.SortOrder` property. If you are declaring an index at the class level then the property name should be suffixed with `:Ascending` or `:Descending`.
 
 ```csharp
 [Index("Age", SortOrder = SortOrder.Descending)]
@@ -43,7 +43,7 @@ Indexes can have columns that are sorted ascending or descending. You can do thi
 
 # Code Examples
 
-Each ```IndexAttribute``` defines a new index for the property.
+Each `IndexAttribute` defines a new index for the property.
 
 ```csharp
 public class Cat : DataAccessObject<Guid>
@@ -62,7 +62,7 @@ public class Cat : DataAccessObject<Guid>
 }
 ```
 
-Composite indexes can be created by using multiple Index attributes with the same ```IndexName```. The ordering of columns in the index can be defined by using the ```CompositeIndex``` property. The ```CompositeIndex``` property is any integer and defines ordering relative to other composite indexes for the same index.
+Composite indexes can be created by using multiple Index attributes with the same `IndexName`. The ordering of columns in the index can be defined by using the `CompositeIndex` property. The `CompositeIndex` property is any integer and defines ordering relative to other composite indexes for the same index.
 
 ```csharp
 public class Cat : DataAccessObject<Guid>
@@ -81,7 +81,7 @@ public class Cat : DataAccessObject<Guid>
 }
 ```
 
-It is easier to define composite indexes by declaring a single ```IndexAttribute``` on the class. The ordering of the columns in the index is implied by the ordering of the property names provided to the attribute constructor.
+It is easier to define composite indexes by declaring a single `IndexAttribute` on the class. The ordering of the columns in the index is implied by the ordering of the property names provided to the attribute constructor.
 
 ```csharp
 [Index("Name:Lowercase", "Age", "Nickname:IncludeOnly")]
