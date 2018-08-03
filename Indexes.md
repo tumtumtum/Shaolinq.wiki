@@ -10,7 +10,9 @@ By default index names are ```Property_idx``` or ```Property1_Property2_idx``` f
 
 Conditions for indexes can be defined by using the ```IndexAttribute.Condition``` property. The string should be a C# style expression.
 
-```[Index(Condition = "Name != null && Age > 10")]```
+```csharp
+[Index(Condition = "Name != null && Age > 10")]
+```
 
 # Lowercase
 
