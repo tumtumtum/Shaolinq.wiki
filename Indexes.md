@@ -6,6 +6,15 @@ Indexes are defined using the `IndexAttribute`. The attribute can be put on eith
 
 By default index names are `Property_idx` or `Property1_Property2_idx` for composite indexes. You can override the naming convention by using `NamingTransformsConfiguration.`. Alternatively, you can explicitly define the name of an index for each index by using the `IndexAttribute.IndexName` property.
 
+The defaults for `NamingTransformsConfiiguration` are. Note that the sed transforms in the configuration only apply if the user defined index name is an empty string (unconfigured). If the `IndexAttribute.IndexName` is explicitly set then that value is passed into the sed expression and the defaults will not override that value.
+
+```
+DefaultForeignKeyConstraintName = "s/^\\s*$/fk_$(PERSISTED_TYPENAME:L)_$(PERSISTED_PROPERTYSUFFIXNAMES:L)/";
+DefaultIndexConstraintName = "s/^\\s*$/idx_$(PERSISTED_TYPENAME:L)_$(PERSISTED_PROPERTYSUFFIXNAMES:L)/";
+DefaultPrimaryKeyConstraintName = "s/^\\s*$/pk_$(PERSISTED_TYPENAME:L)_$(PERSISTED_PROPERTYSUFFIXNAMES:L)/";
+DefaultDefaultValueConstraintName = "s/^\\s*$/def_$(PERSISTED_TYPENAME:L)_$(PERSISTED_PROPERTYSUFFIXNAMES:L)/";
+```
+
 # Conditions
 
 Conditions for indexes can be defined by using the `IndexAttribute.Condition` property. The string should be a C# style expression. If the attribute is applied to a property then you can use the `value` keyword to reference the value of the current property. If the attribute is applied to a class then you must reference the property value with the property name.
