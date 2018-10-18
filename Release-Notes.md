@@ -1,3 +1,23 @@
+
+# 1.8.15
+
+- Fixed calling nested predicated LINQ calls (First, Count, etc) doesn't work if the inner call hangs off an implicit join. e.g. objs.First(c => c.InnerObjects.Count(d => true) > 0)
+
+# 1.8.14
+
+- Fixed potential race condition in DefaultSqlDataTypeProvider if multiple threads try to get a SqlDataType for an enum or blob.
+
+# 1.8.13
+
+- Fixed contains or any call within another predicate-call (any, first, single, etc) not always working.
+
+# 1.8.12
+
+- Added DataAccessObjects.GetReference(LambdaExpression) method.
+- Fixed dereferencing RelatedDataAccessObjects properties on predicated deflated references not working if the predicate contains reducible client side values such as calls to list.Contains where list is a client side literal.
+-Fixed accessing a RelatedDataAccessObjects property from a PredicatedDeflatedReference sometimes fails
+- Allow importing of deflated reference into current scope
+
 # 1.8.11
 
 - Fixed Count with Distinct (outside of an aggregate) sometimes producing invalid SQL.
