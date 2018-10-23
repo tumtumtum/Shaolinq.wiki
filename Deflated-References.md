@@ -94,7 +94,6 @@ It's possible to reference properties of a deflated reference without first defl
 ```csharp
 // Does not result in a DB query
 var book = model.Books.GetReference(bookId);
-
 var index = model.Authors.FirstOrDefault(c => c.Name == book.AuthorName);
 ```
 
