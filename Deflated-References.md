@@ -99,5 +99,6 @@ var index = model.Authors.FirstOrDefault(c => c.Name == book.AuthorName);
 ```
 
 ```sql
-SELECT T1.Id, T1.Name FROM Author as T1 WHERE T1.Name = (SELECT T2.AuthorName FROM Book WHERE T2.Id = bookId LIMIT 1)
+SELECT T1.Id, T1.Name FROM Author as T1 WHERE T1.Name = 
+     (SELECT T2.AuthorName FROM Book WHERE T2.Id = bookId LIMIT 1)
 ```
