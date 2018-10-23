@@ -3,9 +3,10 @@
 Deflated References are a powerful and unique feature of Shaolinq. They allow you to:
 
 - Update objects in a single trip to the database (no read-first required)
-- Access primary keys of related objects in an object-oriented fashion without requiring an extra query 
+- Access primary keys of related objects in an object-oriented fashion without requiring an extra query or a join
 - Set relationships without requiring any extra queries
 - Query for objects with complex primary keys (primary keys where the primary key is made up of other Data Access Objects) without having to first query the objects that make up the complex primary key
+- Use properties of an object you only know the primary key (deflated reference) within a query without first having to load the entire object. The property value will be resolved in SQL on the server side.
 
 ## Create a deflated reference
 
@@ -84,4 +85,19 @@ using (var scope = new DataAccessScope)
 ```
 ```sql
 UPDATE Book SET T1.Title="Hello" WHERE Book.Id = bookId;
+```
+
+## Referencing properties of uninflated references
+
+It's possible to reference properties of a deflated reference without first deflating it. You can do this by simply using the deflated reference within a LINQ query.
+
+```csharp
+// Does not result in a DB query
+var book = model.Books.GetReference(bookId);
+
+var index = model.Authors.FirstOrDefault(c => c.Name == book.AuthorName);
+```
+
+```sql
+SELECT T1.Id, T1.Name FROM Author as T1 WHERE T1.Name = (SELECT T2.AuthorName FROM Book WHERE T2.Id = bookId LIMIT 1)
 ```
