@@ -89,11 +89,14 @@ UPDATE Book SET T1.Title="Hello" WHERE Book.Id = bookId;
 
 ## Referencing properties of uninflated references
 
-It's possible to reference properties of a deflated reference without first deflating it. You can do this by simply using the deflated reference within a LINQ query.
+Shaolinq will defer deflated reference inflation as long as possible. This makes it possible to perform advanced queries that would not usually be available with other ORMs by using natural object/LINQ syntax.
+
+For example, it is possible to reference properties of a deflated reference without first deflating it. You can do this by dereferencing the property on a deflated reference from within a LINQ query.
 
 ```csharp
 // Does not result in a DB query
 var book = model.Books.GetReference(bookId);
+// The book.AuthorName is executed on the server-side rather than client-side
 var index = model.Authors.FirstOrDefault(c => c.Name == book.AuthorName);
 ```
 
