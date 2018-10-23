@@ -87,7 +87,7 @@ using (var scope = new DataAccessScope)
 UPDATE Book SET T1.Title="Hello" WHERE Book.Id = bookId;
 ```
 
-## Referencing properties of uninflated references
+## Referencing properties of deflated references server side
 
 Shaolinq will defer deflated reference inflation as long as possible. This makes it possible to perform advanced queries that would not usually be available with other ORMs by using natural object/LINQ syntax.
 
