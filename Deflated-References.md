@@ -96,7 +96,7 @@ For example, it is possible to reference properties of a deflated reference with
 ```csharp
 // Does not result in a DB query
 var book = model.Books.GetReference(bookId);
-// The book.AuthorName is executed on the server-side rather than client-side
+// The property access 'book.AuthorName' is evaluated on the server-side rather than client-side
 var index = model.Authors.FirstOrDefault(c => c.Name == book.AuthorName);
 ```
 
