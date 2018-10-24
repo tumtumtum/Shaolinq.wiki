@@ -104,3 +104,17 @@ var index = model.Authors.FirstOrDefault(c => c.Name == book.AuthorName);
 SELECT T1.Id, T1.Name FROM Author AS T1 WHERE T1.Name = 
      (SELECT T2.AuthorName FROM Book AS T2 WHERE T2.Id = bookId LIMIT 1)
 ```
+
+This also works if the deflated reference is a deflated predicated reference. These types of deflated references don't even know their primary key but contain define a predicate/query instead.
+
+```csharp
+// Does not result in a DB query
+var book = model.Books.GetReference(c => c.Title = "Peter Rabbit");
+// The property access 'book.AuthorName' is evaluated on the server-side rather than client-side
+var index = model.Authors.FirstOrDefault(c => c.Name == book.AuthorName);
+```
+
+```sql
+SELECT T1.Id, T1.Name FROM Author AS T1 WHERE T1.Name = 
+     (SELECT T2.AuthorName FROM Book AS T2 WHERE T2.Title = "Peter Rabbit" LIMIT 1)
+```
