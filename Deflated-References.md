@@ -105,7 +105,7 @@ SELECT T1.Id, T1.Name FROM Author AS T1 WHERE T1.Name =
      (SELECT T2.AuthorName FROM Book AS T2 WHERE T2.Id = bookId LIMIT 1)
 ```
 
-This also works if the deflated reference is a deflated predicated reference. These types of deflated references don't even know their primary key but contain define a predicate/query instead.
+This also works if the deflated reference is a deflated predicated reference. These types of deflated references don't even know their primary key but define a predicate/query for resolving the correct object.
 
 ```csharp
 // Does not result in a DB query
